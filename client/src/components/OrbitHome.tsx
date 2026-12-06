@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { AgentSummary, MetricsSnapshot } from "../types";
 import { RadialGauge } from "./RadialGauge";
 
@@ -18,63 +18,66 @@ interface SubsystemSlide {
   kind: "agents" | "mesh" | "shield" | "policy";
 }
 
-function SlideGraphic({ kind }: { kind: SubsystemSlide["kind"] }) {
+function Scene3D({ kind }: { kind: SubsystemSlide["kind"] }) {
   if (kind === "agents") {
     return (
-      <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
-        <line x1="54" y1="70" x2="366" y2="70" stroke="#18191b" strokeOpacity="0.16" strokeWidth="3" />
-        <line x1="54" y1="70" x2="366" y2="70" stroke="#ff4a1f" strokeWidth="3" strokeDasharray="8 10" className="flow-line" />
-        {[
-          { x: 54, c: "#15803d", code: "O1", lbl: "OBSERVER" },
-          { x: 158, c: "#ff4a1f", code: "S2", lbl: "SENTINEL" },
-          { x: 262, c: "#15803d", code: "E3", lbl: "OPERATOR" },
-          { x: 366, c: "#18191b", code: "C4", lbl: "CHRONICLER" },
-        ].map((n) => (
-          <g key={n.code} transform={`translate(${n.x}, 70)`}>
-            <circle r="24" fill="#ffffff" stroke={n.c} strokeWidth="2.4" />
-            <text y="4" textAnchor="middle" fontSize="13" fontFamily="JetBrains Mono, monospace" fontWeight="700" fill="#18191b">
-              {n.code}
-            </text>
-            <text y="42" textAnchor="middle" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fill="#5b5c5e">
-              {n.lbl}
-            </text>
-          </g>
-        ))}
-      </svg>
+      <div className="s3d-stage" aria-hidden="true">
+        <div className="s3d-orbit-system">
+          <div className="s3d-core">
+            <span>SUPERVISOR</span>
+          </div>
+          <div className="s3d-ring s3d-ring-a" />
+          <div className="s3d-ring s3d-ring-b" />
+          <div className="s3d-sat sat-1">O1</div>
+          <div className="s3d-sat sat-2">S2</div>
+          <div className="s3d-sat sat-3">E3</div>
+          <div className="s3d-sat sat-4">C4</div>
+        </div>
+      </div>
     );
   }
   if (kind === "mesh") {
     return (
-      <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
-        <rect x="24" y="14" width="372" height="72" rx="10" fill="rgba(255,74,31,0.06)" stroke="rgba(255,74,31,0.35)" strokeDasharray="5 5" />
-        <line x1="66" y1="52" x2="184" y2="52" stroke="#ff4a1f" strokeWidth="2.5" strokeDasharray="6 6" className="flow-line fault" />
-        <line x1="184" y1="52" x2="352" y2="52" stroke="#ff4a1f" strokeWidth="2.5" strokeDasharray="6 6" className="flow-line fault" />
-        <line x1="66" y1="52" x2="184" y2="112" stroke="#15803d" strokeWidth="2" />
-        <line x1="184" y1="112" x2="352" y2="52" stroke="#15803d" strokeWidth="2" strokeOpacity="0.5" />
-        <circle cx="66" cy="52" r="16" fill="#ffffff" stroke="#ff4a1f" strokeWidth="2.2" />
-        <circle cx="184" cy="52" r="16" fill="#ffffff" stroke="#ff4a1f" strokeWidth="2.2" />
-        <circle cx="352" cy="52" r="16" fill="#ffffff" stroke="#b45309" strokeWidth="2.2" />
-        <circle cx="184" cy="112" r="16" fill="#ffffff" stroke="#15803d" strokeWidth="2.2" />
-        <text x="184" y="115" textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700" fill="#15803d">AUTH</text>
-      </svg>
+      <div className="s3d-stage" aria-hidden="true">
+        <div className="s3d-iso-grid">
+          <div className="s3d-pillar fault p1"><span>EDGE</span></div>
+          <div className="s3d-pillar fault p2"><span>PODS</span></div>
+          <div className="s3d-pillar fault p3"><span>NETPOL</span></div>
+          <div className="s3d-pillar ok p4"><span>AUTH</span></div>
+          <div className="s3d-pillar warn p5"><span>PG16</span></div>
+          <div className="s3d-pillar dark p6"><span>EXEC</span></div>
+        </div>
+      </div>
     );
   }
   if (kind === "shield") {
     return (
-      <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
-        <circle cx="210" cy="70" r="54" fill="none" stroke="#ff4a1f" strokeOpacity="0.22" strokeWidth="2" strokeDasharray="5 5" />
-        <circle cx="210" cy="70" r="40" fill="none" stroke="#15803d" strokeOpacity="0.45" strokeWidth="2" />
-        <path d="M210 30L240 42V68C240 87 227 101 210 108C193 101 180 87 180 68V42L210 30Z" fill="#ffffff" stroke="#18191b" strokeWidth="2.4" />
-        <path d="M197 70L207 80L225 58" fill="none" stroke="#15803d" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <div className="s3d-stage" aria-hidden="true">
+        <div className="s3d-shield-stack">
+          <div className="s3d-plate l1"><span>L1 · KILL SWITCH</span></div>
+          <div className="s3d-plate l2"><span>L2 · ECHO GUARD</span></div>
+          <div className="s3d-plate l3"><span>L3 · REGEX GATE</span></div>
+          <div className="s3d-plate l4"><span>L4 · CONF ≥ 85%</span></div>
+          <div className="s3d-plate l5"><span>L5 · RBAC SCOPE</span></div>
+          <div className="s3d-laser" />
+        </div>
+      </div>
     );
   }
   return (
-    <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
-      <rect x="40" y="26" width="340" height="88" rx="10" fill="#18191b" />
-      <path d="M68 74H126L148 44L176 96L196 74H352" fill="none" stroke="#ff4a1f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="352" cy="74" r="5" fill="#22c55e" />
-    </svg>
+    <div className="s3d-stage" aria-hidden="true">
+      <div className="s3d-gyro">
+        <div className="s3d-gyro-ring g1" />
+        <div className="s3d-gyro-ring g2" />
+        <div className="s3d-gyro-ring g3" />
+        <div className="s3d-cube">
+          <div className="face f1">SHA</div>
+          <div className="face f2">256</div>
+          <div className="face f3">AUTO</div>
+          <div className="face f4">HEAL</div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -150,13 +153,11 @@ export function OrbitHome({
     if (paused) return;
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % slides.length);
-    }, 3800);
+    }, 3600);
     return () => window.clearInterval(id);
   }, [paused, slides.length]);
 
   const current = slides[index];
-  const prev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
-  const next = () => setIndex((i) => (i + 1) % slides.length);
 
   return (
     <div className="stack">
@@ -175,7 +176,7 @@ export function OrbitHome({
         </div>
       </div>
 
-      {/* Full-Width Horizontal Auto-Advancing Deck */}
+      {/* Pure Automatic Full-Width 3D Motion Showcase (zero tab clutter) */}
       <section
         className="deck-stage"
         aria-label="Subsystem Showcase"
@@ -187,10 +188,10 @@ export function OrbitHome({
             <motion.div
               key={current.id}
               className="deck-slide"
-              initial={{ opacity: 0, x: 72 }}
+              initial={{ opacity: 0, x: 96 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -72 }}
-              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, x: -96 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="deck-left">
                 <div className="row">
@@ -215,33 +216,21 @@ export function OrbitHome({
               </div>
 
               <div className="deck-right">
-                <SlideGraphic kind={current.kind} />
+                <Scene3D kind={current.kind} />
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        <div className="deck-controls">
-          <div className="row">
-            {slides.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                className={`deck-tab${idx === index ? " active" : ""}`}
-                onClick={() => setIndex(idx)}
-              >
-                0{idx + 1} · {s.title}
-              </button>
-            ))}
-          </div>
-          <div className="row">
-            <button type="button" className="btn small" onClick={prev} aria-label="Previous slide">
-              <ChevronLeft size={14} />
-            </button>
-            <button type="button" className="btn small" onClick={next} aria-label="Next slide">
-              <ChevronRight size={14} />
-            </button>
-          </div>
+        {/* Minimal 2px Auto-Slide Progress Rail */}
+        <div className="deck-progress-rail" aria-hidden="true">
+          <motion.div
+            key={`${current.id}-${paused ? "p" : "r"}`}
+            className="deck-progress-bar"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: paused ? 0.35 : 1 }}
+            transition={{ duration: paused ? 0.2 : 3.6, ease: "linear" }}
+          />
         </div>
       </section>
 

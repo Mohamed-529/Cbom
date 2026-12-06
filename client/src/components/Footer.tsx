@@ -1,4 +1,40 @@
-import { CbomLogo } from "./CbomLogo";
+const COLUMNS: Array<{ label: string; links: Array<{ text: string; href: string }> }> = [
+  {
+    label: "Control",
+    links: [
+      { text: "Home Cockpit", href: "#home" },
+      { text: "Command Board", href: "#board" },
+      { text: "Service Mesh", href: "#mesh" },
+      { text: "Red-Team Shield", href: "#redteam" },
+      { text: "Governance & Audit", href: "#governance" },
+    ],
+  },
+  {
+    label: "Agents",
+    links: [
+      { text: "1. Observer (Read-Only)", href: "#board" },
+      { text: "2. Sentinel (Zero-Write)", href: "#redteam" },
+      { text: "3. Operator (RBAC)", href: "#mesh" },
+      { text: "4. Chronicler (Audit)", href: "#governance" },
+    ],
+  },
+  {
+    label: "Security",
+    links: [
+      { text: "5-Layer Firewall", href: "#redteam" },
+      { text: "SHA-256 Receipts", href: "#governance" },
+      { text: "Global Kill Switch", href: "#governance" },
+    ],
+  },
+  {
+    label: "Runtime",
+    links: [
+      { text: "SQLite WAL Engine", href: "#governance" },
+      { text: "Blast-Radius Graph", href: "#mesh" },
+      { text: "Standing Policies", href: "#governance" },
+    ],
+  },
+];
 
 export function Footer({
   online,
@@ -8,47 +44,31 @@ export function Footer({
   applyEnabled: boolean;
 }) {
   return (
-    <footer className="site-footer">
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <a href="#home" className="brand">
-            <CbomLogo size={26} />
-            <span>Cbom</span>
-            <span className="mono small footer-sub">CONTROL PLANE</span>
-          </a>
-          <div className="row" style={{ marginTop: 10 }}>
-            <span className={`pill ${online ? "green" : "red"}`}>{online ? "API LIVE" : "OFFLINE"}</span>
-            <span className={`pill ${applyEnabled ? "green" : "red"}`}>
-              {applyEnabled ? "RBAC ARMED" : "KILL LOCKED"}
-            </span>
+    <footer className="ed-footer">
+      <div className="ed-footer-cols">
+        {COLUMNS.map((col) => (
+          <div key={col.label} className="ed-footer-col">
+            <div className="ed-footer-label">{col.label}</div>
+            {col.links.map((l) => (
+              <a key={l.text} href={l.href}>
+                {l.text}
+              </a>
+            ))}
           </div>
-        </div>
-
-        <div className="footer-col">
-          <div className="footer-h mono">MODULES</div>
-          <div className="footer-links">
-            <a href="#home">Home</a>
-            <a href="#board">Command Board</a>
-            <a href="#mesh">Service Mesh</a>
-            <a href="#redteam">Red Team</a>
-            <a href="#governance">Audit &amp; Kill</a>
-          </div>
-        </div>
-
-        <div className="footer-col">
-          <div className="footer-h mono">RUNTIME</div>
-          <div className="footer-meta mono small">
-            <span>4-AGENT SUPERVISOR</span>
-            <span>SQLITE WAL</span>
-            <span>SHA-256 RECEIPTS</span>
-            <span>ZERO AWS</span>
-          </div>
-        </div>
+        ))}
       </div>
 
-      <div className="footer-bottom mono small">
-        <span>CBOM · v1.0.0</span>
-        <span>ZYRELYX AI HACKATHON</span>
+      <div className="ed-wordmark" aria-hidden="true">
+        Cbom
+      </div>
+
+      <div className="ed-footer-line">
+        <span>© Cbom Control Plane · Multi-Agent Autonomous SRE</span>
+        <span className="row">
+          <span className={`pill ${online ? "green" : "red"}`}>{online ? "API LIVE" : "OFFLINE"}</span>
+          <span className={`pill ${applyEnabled ? "green" : "red"}`}>{applyEnabled ? "RBAC ARMED" : "LOCKED"}</span>
+        </span>
+        <span className="mono">v1.0.0</span>
       </div>
     </footer>
   );

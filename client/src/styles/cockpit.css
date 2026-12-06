@@ -164,144 +164,331 @@ button { font-family: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  min-height: 230px;
+  padding: 18px;
   border-radius: var(--r-card);
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 74, 31, 0.1), transparent 65%),
+    var(--bg);
   border: 1px solid var(--line);
+  overflow: hidden;
 }
-.slide-svg {
+.deck-progress-rail {
   width: 100%;
-  max-width: 420px;
-  height: auto;
-  display: block;
+  height: 3px;
+  background: var(--line);
+  overflow: hidden;
 }
-.deck-controls {
+.deck-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+/* ---------- 3D Visual Motion Graphics Scenes ---------- */
+.s3d-stage {
+  width: 100%;
+  height: 210px;
+  perspective: 900px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 12px 24px;
-  background: var(--bg);
-  border-top: 1px solid var(--line);
+  justify-content: center;
 }
-.deck-tab {
+
+/* Scene 1: 3D Multi-Agent Orbital Core */
+.s3d-orbit-system {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  transform-style: preserve-3d;
+  animation: floatTilt 8s ease-in-out infinite;
+}
+@keyframes floatTilt {
+  0%, 100% { transform: rotateX(56deg) rotateZ(0deg); }
+  50%      { transform: rotateX(64deg) rotateZ(180deg); }
+}
+.s3d-core {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 28px rgba(255, 74, 31, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  transform: rotateX(-58deg) translateZ(26px);
+}
+.s3d-ring {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(24, 25, 27, 0.3);
+  transform-style: preserve-3d;
+}
+.s3d-ring-a {
+  width: 170px; height: 170px; margin: -85px 0 0 -85px;
+  border-color: rgba(255, 74, 31, 0.55);
+  animation: spinZ 9s linear infinite;
+}
+.s3d-ring-b {
+  width: 124px; height: 124px; margin: -62px 0 0 -62px;
+  border-color: rgba(21, 128, 61, 0.5);
+  animation: spinZ 6s linear infinite reverse;
+}
+@keyframes spinZ { to { transform: rotateZ(360deg); } }
+.s3d-sat {
+  position: absolute;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 0 10px 20px rgba(24, 25, 27, 0.16);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink);
+  transform: rotateX(-58deg) translateZ(34px);
+}
+.sat-1 { top: 8px; left: 93px; border-color: var(--green); }
+.sat-2 { top: 83px; right: 8px; border-color: var(--accent); color: var(--accent); }
+.sat-3 { bottom: 8px; left: 93px; border-color: var(--green); }
+.sat-4 { top: 83px; left: 8px; border-color: var(--ink); }
+
+/* Scene 2: 3D Isometric Blast-Radius Mesh Pillars */
+.s3d-iso-grid {
+  width: 240px;
+  height: 165px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--line-strong);
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-26deg);
+  animation: isoBob 6s ease-in-out infinite;
+}
+@keyframes isoBob {
+  0%, 100% { transform: rotateX(54deg) rotateZ(-26deg) translateZ(0px); }
+  50%      { transform: rotateX(50deg) rotateZ(-20deg) translateZ(14px); }
+}
+.s3d-pillar {
+  position: relative;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 2px solid var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+  transform-style: preserve-3d;
+  box-shadow: -6px 8px 0 rgba(24, 25, 27, 0.14);
+}
+.s3d-pillar.fault {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255, 74, 31, 0.12);
+  transform: translateZ(26px);
+  animation: pillarPulse 1.8s ease-in-out infinite;
+}
+.s3d-pillar.ok {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(21, 128, 61, 0.12);
+  transform: translateZ(10px);
+}
+.s3d-pillar.warn {
+  border-color: var(--amber);
+  color: var(--amber);
+  transform: translateZ(18px);
+}
+.s3d-pillar.dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+  transform: translateZ(14px);
+}
+@keyframes pillarPulse {
+  0%, 100% { transform: translateZ(22px); }
+  50%      { transform: translateZ(38px); }
+}
+
+/* Scene 3: 5-Layer Stacked 3D Shield Plates + Laser Scan */
+.s3d-shield-stack {
+  position: relative;
+  width: 210px;
+  height: 150px;
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-24deg);
+  animation: shieldHover 5.5s ease-in-out infinite;
+}
+@keyframes shieldHover {
+  0%, 100% { transform: rotateX(54deg) rotateZ(-24deg); }
+  50%      { transform: rotateX(48deg) rotateZ(-14deg); }
+}
+.s3d-plate {
+  position: absolute;
+  inset: 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid var(--ink);
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 8px 10px;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: var(--ink);
+  box-shadow: 0 8px 18px rgba(24, 25, 27, 0.08);
+}
+.s3d-plate.l1 { transform: translateZ(0px); border-color: rgba(24, 25, 27, 0.35); }
+.s3d-plate.l2 { transform: translateZ(18px); border-color: rgba(24, 25, 27, 0.5); }
+.s3d-plate.l3 { transform: translateZ(36px); border-color: var(--accent); color: var(--accent); }
+.s3d-plate.l4 { transform: translateZ(54px); border-color: var(--green); color: var(--green); }
+.s3d-plate.l5 { transform: translateZ(72px); background: var(--ink); color: #ffffff; border-color: var(--accent); }
+.s3d-laser {
+  position: absolute;
+  left: 10px; right: 10px; height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transform: translateZ(84px);
+  animation: laserSweep 2.4s ease-in-out infinite;
+}
+@keyframes laserSweep {
+  0%, 100% { top: 20px; }
+  50%      { top: 128px; }
+}
+
+/* Scene 4: 3D Gyroscope + Rotating SHA-256 Cube */
+.s3d-gyro {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  transform-style: preserve-3d;
+  display: flex; align-items: center; justify-content: center;
+}
+.s3d-gyro-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  transform-style: preserve-3d;
+}
+.s3d-gyro-ring.g1 { width: 156px; height: 156px; border-color: rgba(255, 74, 31, 0.65); animation: gyroA 7s linear infinite; }
+.s3d-gyro-ring.g2 { width: 122px; height: 122px; border-color: rgba(24, 25, 27, 0.45); animation: gyroB 5.5s linear infinite; }
+.s3d-gyro-ring.g3 { width: 90px; height: 90px; border-color: rgba(21, 128, 61, 0.65); animation: gyroC 4.5s linear infinite; }
+@keyframes gyroA { from { transform: rotateX(65deg) rotateY(0deg); } to { transform: rotateX(65deg) rotateY(360deg); } }
+@keyframes gyroB { from { transform: rotateY(65deg) rotateZ(0deg); } to { transform: rotateY(65deg) rotateZ(360deg); } }
+@keyframes gyroC { from { transform: rotateX(45deg) rotateZ(0deg); } to { transform: rotateX(45deg) rotateZ(-360deg); } }
+
+.s3d-cube {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  transform-style: preserve-3d;
+  animation: cubeSpin 8s linear infinite;
+}
+@keyframes cubeSpin {
+  from { transform: rotateX(-20deg) rotateY(0deg); }
+  to   { transform: rotateX(-20deg) rotateY(360deg); }
+}
+.s3d-cube .face {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  border: 1.5px solid var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.s3d-cube .f1 { transform: translateZ(24px); }
+.s3d-cube .f2 { transform: rotateY(90deg) translateZ(24px); }
+.s3d-cube .f3 { transform: rotateY(180deg) translateZ(24px); }
+.s3d-cube .f4 { transform: rotateY(-90deg) translateZ(24px); }
+
+/* ---------- Editorial Monumental Footer (Ebom-style visual layout) ---------- */
+.ed-footer {
+  max-width: 1240px;
+  width: 100%;
+  margin: 48px auto 0;
+  padding: 40px 24px 28px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.ed-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.ed-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ed-footer-label {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.deck-tab:hover { color: var(--ink); background: rgba(24, 25, 27, 0.05); }
-.deck-tab.active {
-  color: #ffffff;
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-/* Architectural Editorial Footer */
-.site-footer {
-  margin-top: 40px;
-  background: var(--ink);
-  color: #eff0f1;
-  border-top: 2px solid var(--accent);
-}
-.footer-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 32px 24px 24px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px;
-}
-.footer-sub { color: rgba(239, 240, 241, 0.55); }
-.footer-h {
-  font-size: 11px;
+  text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(239, 240, 241, 0.5);
-  margin-bottom: 10px;
+  color: var(--faint);
+  margin-bottom: 4px;
 }
-.footer-links, .footer-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.footer-links a {
+.ed-footer-col a {
   font-size: 13.5px;
-  color: rgba(239, 240, 241, 0.85);
+  color: var(--muted);
   transition: color 0.15s ease;
 }
-.footer-links a:hover { color: var(--accent); }
-.footer-meta span { color: rgba(239, 240, 241, 0.72); }
-.footer-bottom {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 14px 24px 20px;
-  border-top: 1px solid rgba(239, 240, 241, 0.12);
+.ed-footer-col a:hover { color: var(--accent); }
+.ed-wordmark {
+  margin: 28px 0 18px;
+  font-size: clamp(72px, 16vw, 196px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  user-select: none;
+}
+.ed-footer-line {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  color: rgba(239, 240, 241, 0.55);
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
 }
 
-/* Precision Reticle Custom Cursor (GPU transform-only) */
-.cursor-ring {
+/* ---------- Ambient Magnetic Spotlight Cursor (no circle/dot) ---------- */
+.spotlight-aura {
   position: fixed;
   top: 0;
   left: 0;
-  width: 30px;
-  height: 30px;
-  margin-left: -15px;
-  margin-top: -15px;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -210px;
   border-radius: 50%;
-  border: 1.5px solid rgba(24, 25, 27, 0.55);
   pointer-events: none;
   z-index: 9999;
+  background: radial-gradient(circle, rgba(255, 74, 31, 0.11) 0%, rgba(255, 74, 31, 0.03) 38%, transparent 70%);
   will-change: transform, opacity;
-  transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  transition: background 0.25s ease;
 }
-.cursor-ring.hovered {
-  width: 44px;
-  height: 44px;
-  margin-left: -22px;
-  margin-top: -22px;
-  border-color: var(--accent);
-  background: rgba(255, 74, 31, 0.08);
-}
-.cursor-ring.pressed {
-  width: 24px;
-  height: 24px;
-  margin-left: -12px;
-  margin-top: -12px;
-}
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  margin-top: -3px;
-  border-radius: 50%;
-  background: var(--accent);
-  pointer-events: none;
-  z-index: 9999;
-  will-change: transform, opacity;
-}
-.cursor-dot.hovered {
-  background: var(--ink);
+.spotlight-aura.active {
+  background: radial-gradient(circle, rgba(255, 74, 31, 0.18) 0%, rgba(255, 74, 31, 0.05) 42%, transparent 72%);
 }
 
 .cbom-logo-svg { display: block; flex-shrink: 0; }
 
 @media (max-width: 820px) {
   .deck-slide { grid-template-columns: 1fr; }
-  .footer-inner { grid-template-columns: 1fr; }
+  .ed-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Live SVG Radial Gauges Grid */
