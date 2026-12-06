@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import { api } from "./api";
+import { CbomLogo } from "./components/CbomLogo";
 import { CommandBoard } from "./components/CommandBoard";
+import { Footer } from "./components/Footer";
 import { MeshView } from "./components/MeshView";
 import { OrbitHome } from "./components/OrbitHome";
 import { PolicyAuditView } from "./components/PolicyAuditView";
 import { RedTeamView } from "./components/RedTeamView";
+import { TargetCursor } from "./components/TargetCursor";
 import type {
   AgentSummary,
   AuditEntry,
@@ -119,10 +122,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <TargetCursor />
       <div className="shell">
         <header className="topbar">
           <a href="#home" className="brand">
-            <span className="brand-dot" />
+            <CbomLogo size={26} />
             <span>Cbom</span>
             <span className="mono small faint">CONTROL</span>
           </a>
@@ -170,6 +174,7 @@ export default function App() {
             />
           )}
         </motion.main>
+        <Footer online={online} applyEnabled={applyEnabled} />
       </div>
     </MotionConfig>
   );

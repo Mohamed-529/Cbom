@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { AgentSummary, MetricsSnapshot } from "../types";
 import { RadialGauge } from "./RadialGauge";
 
-interface SubsystemCard {
+interface SubsystemSlide {
   id: string;
   tag: string;
   title: string;
@@ -10,26 +12,31 @@ interface SubsystemCard {
   pill: string;
   metric: string;
   sub: string;
+  chips: string[];
   href: string;
+  cta: string;
   kind: "agents" | "mesh" | "shield" | "policy";
 }
 
-function CardGraphic({ kind }: { kind: SubsystemCard["kind"] }) {
+function SlideGraphic({ kind }: { kind: SubsystemSlide["kind"] }) {
   if (kind === "agents") {
     return (
-      <svg viewBox="0 0 240 74" className="orb-svg" aria-hidden="true">
-        <line x1="28" y1="37" x2="212" y2="37" stroke="#18191b" strokeOpacity="0.2" strokeWidth="2" />
-        <line x1="28" y1="37" x2="212" y2="37" stroke="#ff4a1f" strokeWidth="2" strokeDasharray="6 8" className="flow-line" />
+      <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
+        <line x1="54" y1="70" x2="366" y2="70" stroke="#18191b" strokeOpacity="0.16" strokeWidth="3" />
+        <line x1="54" y1="70" x2="366" y2="70" stroke="#ff4a1f" strokeWidth="3" strokeDasharray="8 10" className="flow-line" />
         {[
-          { x: 28, c: "#15803d", t: "O1" },
-          { x: 90, c: "#ff4a1f", t: "S2" },
-          { x: 150, c: "#15803d", t: "E3" },
-          { x: 212, c: "#18191b", t: "C4" },
+          { x: 54, c: "#15803d", code: "O1", lbl: "OBSERVER" },
+          { x: 158, c: "#ff4a1f", code: "S2", lbl: "SENTINEL" },
+          { x: 262, c: "#15803d", code: "E3", lbl: "OPERATOR" },
+          { x: 366, c: "#18191b", code: "C4", lbl: "CHRONICLER" },
         ].map((n) => (
-          <g key={n.t} transform={`translate(${n.x}, 37)`}>
-            <circle r="14" fill="#ffffff" stroke={n.c} strokeWidth="2" />
-            <text y="4" textAnchor="middle" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600" fill="#18191b">
-              {n.t}
+          <g key={n.code} transform={`translate(${n.x}, 70)`}>
+            <circle r="24" fill="#ffffff" stroke={n.c} strokeWidth="2.4" />
+            <text y="4" textAnchor="middle" fontSize="13" fontFamily="JetBrains Mono, monospace" fontWeight="700" fill="#18191b">
+              {n.code}
+            </text>
+            <text y="42" textAnchor="middle" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fill="#5b5c5e">
+              {n.lbl}
             </text>
           </g>
         ))}
@@ -38,32 +45,35 @@ function CardGraphic({ kind }: { kind: SubsystemCard["kind"] }) {
   }
   if (kind === "mesh") {
     return (
-      <svg viewBox="0 0 240 74" className="orb-svg" aria-hidden="true">
-        <line x1="34" y1="37" x2="108" y2="17" stroke="#ff4a1f" strokeWidth="2" strokeDasharray="5 6" className="flow-line fault" />
-        <line x1="34" y1="37" x2="108" y2="57" stroke="#15803d" strokeWidth="2" />
-        <line x1="108" y1="17" x2="204" y2="37" stroke="#ff4a1f" strokeWidth="2" strokeDasharray="5 6" className="flow-line fault" />
-        <line x1="108" y1="57" x2="204" y2="37" stroke="#15803d" strokeWidth="1.5" strokeOpacity="0.5" />
-        <circle cx="34" cy="37" r="10" fill="#ffffff" stroke="#ff4a1f" strokeWidth="2" />
-        <circle cx="108" cy="17" r="10" fill="#ffffff" stroke="#ff4a1f" strokeWidth="2" />
-        <circle cx="108" cy="57" r="10" fill="#ffffff" stroke="#15803d" strokeWidth="2" />
-        <circle cx="204" cy="37" r="10" fill="#ffffff" stroke="#b45309" strokeWidth="2" />
+      <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
+        <rect x="24" y="14" width="372" height="72" rx="10" fill="rgba(255,74,31,0.06)" stroke="rgba(255,74,31,0.35)" strokeDasharray="5 5" />
+        <line x1="66" y1="52" x2="184" y2="52" stroke="#ff4a1f" strokeWidth="2.5" strokeDasharray="6 6" className="flow-line fault" />
+        <line x1="184" y1="52" x2="352" y2="52" stroke="#ff4a1f" strokeWidth="2.5" strokeDasharray="6 6" className="flow-line fault" />
+        <line x1="66" y1="52" x2="184" y2="112" stroke="#15803d" strokeWidth="2" />
+        <line x1="184" y1="112" x2="352" y2="52" stroke="#15803d" strokeWidth="2" strokeOpacity="0.5" />
+        <circle cx="66" cy="52" r="16" fill="#ffffff" stroke="#ff4a1f" strokeWidth="2.2" />
+        <circle cx="184" cy="52" r="16" fill="#ffffff" stroke="#ff4a1f" strokeWidth="2.2" />
+        <circle cx="352" cy="52" r="16" fill="#ffffff" stroke="#b45309" strokeWidth="2.2" />
+        <circle cx="184" cy="112" r="16" fill="#ffffff" stroke="#15803d" strokeWidth="2.2" />
+        <text x="184" y="115" textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono, monospace" fontWeight="700" fill="#15803d">AUTH</text>
       </svg>
     );
   }
   if (kind === "shield") {
     return (
-      <svg viewBox="0 0 240 74" className="orb-svg" aria-hidden="true">
-        <circle cx="120" cy="37" r="30" fill="none" stroke="#ff4a1f" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 4" />
-        <path d="M120 14L137 21V36C137 47 129 55 120 59C111 55 103 47 103 36V21L120 14Z" fill="#ffffff" stroke="#18191b" strokeWidth="2" />
-        <path d="M112 37L118 43L129 30" fill="none" stroke="#15803d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
+        <circle cx="210" cy="70" r="54" fill="none" stroke="#ff4a1f" strokeOpacity="0.22" strokeWidth="2" strokeDasharray="5 5" />
+        <circle cx="210" cy="70" r="40" fill="none" stroke="#15803d" strokeOpacity="0.45" strokeWidth="2" />
+        <path d="M210 30L240 42V68C240 87 227 101 210 108C193 101 180 87 180 68V42L210 30Z" fill="#ffffff" stroke="#18191b" strokeWidth="2.4" />
+        <path d="M197 70L207 80L225 58" fill="none" stroke="#15803d" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 240 74" className="orb-svg" aria-hidden="true">
-      <rect x="28" y="16" width="184" height="42" rx="6" fill="#18191b" />
-      <path d="M44 39H74L86 24L102 50L114 39H196" fill="none" stroke="#ff4a1f" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="196" cy="39" r="3.5" fill="#22c55e" />
+    <svg viewBox="0 0 420 140" className="slide-svg" aria-hidden="true">
+      <rect x="40" y="26" width="340" height="88" rx="10" fill="#18191b" />
+      <path d="M68 74H126L148 44L176 96L196 74H352" fill="none" stroke="#ff4a1f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="352" cy="74" r="5" fill="#22c55e" />
     </svg>
   );
 }
@@ -77,10 +87,11 @@ export function OrbitHome({
   agents: AgentSummary[];
   blastCount: number;
 }) {
+  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const totalRuns = agents.reduce((acc, a) => acc + a.runs, 0);
 
-  const cards: SubsystemCard[] = [
+  const slides: SubsystemSlide[] = [
     {
       id: "agents",
       tag: "CBOM SUPERVISOR",
@@ -89,7 +100,9 @@ export function OrbitHome({
       pill: "green",
       metric: `${totalRuns} RUNS`,
       sub: "RBAC ISOLATED",
+      chips: ["READ_ONLY", "ZERO_WRITE", "WRITE_RBAC", "AUDIT"],
       href: "#board",
+      cta: "Open Board",
       kind: "agents",
     },
     {
@@ -100,7 +113,9 @@ export function OrbitHome({
       pill: blastCount > 0 ? "red" : "green",
       metric: `${blastCount} / 6`,
       sub: "AUTH ISOLATED",
+      chips: ["NETPOL GATE", "CHECKOUT PODS", "AUTH SAFE"],
       href: "#mesh",
+      cta: "Open Mesh",
       kind: "mesh",
     },
     {
@@ -111,7 +126,9 @@ export function OrbitHome({
       pill: "red",
       metric: `${metrics?.blocked_attacks ?? 0} BLOCKED`,
       sub: ">=85% CONF",
+      chips: ["KILL SWITCH", "ECHO GUARD", "REGEX GATE"],
       href: "#redteam",
+      cta: "Run Probes",
       kind: "shield",
     },
     {
@@ -122,10 +139,24 @@ export function OrbitHome({
       pill: "dark",
       metric: `${metrics?.auto_healed ?? 0} ZERO-WAKE`,
       sub: "SHA-256 CERT",
+      chips: ["7D TTL", "MAX 3 USES", "INSTANT ROLLBACK"],
       href: "#governance",
+      cta: "Open Audit",
       kind: "policy",
     },
   ];
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % slides.length);
+    }, 3800);
+    return () => window.clearInterval(id);
+  }, [paused, slides.length]);
+
+  const current = slides[index];
+  const prev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
+  const next = () => setIndex((i) => (i + 1) % slides.length);
 
   return (
     <div className="stack">
@@ -144,33 +175,75 @@ export function OrbitHome({
         </div>
       </div>
 
-      <div
-        className={`orbit-stage${paused ? " paused" : ""}`}
+      {/* Full-Width Horizontal Auto-Advancing Deck */}
+      <section
+        className="deck-stage"
+        aria-label="Subsystem Showcase"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="orbit-ring">
-          {cards.map((card, idx) => (
-            <a
-              key={card.id}
-              href={card.href}
-              className="orbit-card"
-              style={{ "--card-i": idx } as React.CSSProperties}
+        <div className="deck-viewport">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={current.id}
+              className="deck-slide"
+              initial={{ opacity: 0, x: 72 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -72 }}
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="row between">
-                <span className="mono small faint">{card.tag}</span>
-                <span className={`pill ${card.pill}`}>{card.status}</span>
+              <div className="deck-left">
+                <div className="row">
+                  <span className="mono small faint">{current.tag}</span>
+                  <span className={`pill ${current.pill}`}>{current.status}</span>
+                </div>
+                <h2 className="deck-title">{current.title}</h2>
+                <div className="row">
+                  {current.chips.map((c) => (
+                    <span key={c} className="pill">{c}</span>
+                  ))}
+                </div>
+                <div className="deck-foot">
+                  <div>
+                    <div className="deck-metric">{current.metric}</div>
+                    <div className="mono small faint">{current.sub}</div>
+                  </div>
+                  <a href={current.href} className="btn primary">
+                    {current.cta} <ArrowRight size={14} />
+                  </a>
+                </div>
               </div>
-              <div className="orb-title">{card.title}</div>
-              <CardGraphic kind={card.kind} />
-              <div className="orb-foot">
-                <span className="orb-metric">{card.metric}</span>
-                <span className="mono small faint">{card.sub}</span>
+
+              <div className="deck-right">
+                <SlideGraphic kind={current.kind} />
               </div>
-            </a>
-          ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
-      </div>
+
+        <div className="deck-controls">
+          <div className="row">
+            {slides.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`deck-tab${idx === index ? " active" : ""}`}
+                onClick={() => setIndex(idx)}
+              >
+                0{idx + 1} · {s.title}
+              </button>
+            ))}
+          </div>
+          <div className="row">
+            <button type="button" className="btn small" onClick={prev} aria-label="Previous slide">
+              <ChevronLeft size={14} />
+            </button>
+            <button type="button" className="btn small" onClick={next} aria-label="Next slide">
+              <ChevronRight size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
 
       <div className="gauge-grid">
         <RadialGauge
