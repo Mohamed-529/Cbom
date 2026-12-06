@@ -445,6 +445,7 @@ button { font-family: inherit; }
 .ed-footer-col a:hover { color: var(--accent); }
 .ed-wordmark {
   margin: 28px 0 18px;
+  text-align: center;
   font-size: clamp(72px, 16vw, 196px);
   font-weight: 700;
   line-height: 0.86;
