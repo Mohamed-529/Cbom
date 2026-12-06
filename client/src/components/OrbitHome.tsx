@@ -221,17 +221,6 @@ export function OrbitHome({
             </motion.div>
           </AnimatePresence>
         </div>
-
-        {/* Minimal 2px Auto-Slide Progress Rail */}
-        <div className="deck-progress-rail" aria-hidden="true">
-          <motion.div
-            key={`${current.id}-${paused ? "p" : "r"}`}
-            className="deck-progress-bar"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: paused ? 0.35 : 1 }}
-            transition={{ duration: paused ? 0.2 : 3.6, ease: "linear" }}
-          />
-        </div>
       </section>
 
       <div className="gauge-grid">

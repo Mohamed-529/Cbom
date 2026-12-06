@@ -119,23 +119,33 @@ button { font-family: inherit; }
 }
 .deck-viewport {
   position: relative;
-  min-height: 290px;
-  padding: 28px 32px;
+  min-height: 310px;
+  padding: 32px 36px;
   display: flex;
   align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 .deck-slide {
   width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
   align-items: center;
+  justify-items: center;
 }
 .deck-left {
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 14px;
+}
+.deck-left .row {
+  justify-content: center;
 }
 .deck-title {
   margin: 0;
@@ -144,13 +154,14 @@ button { font-family: inherit; }
   letter-spacing: -0.03em;
 }
 .deck-foot {
+  width: 100%;
   margin-top: 8px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 20px;
   flex-wrap: wrap;
 }
 .deck-metric {
@@ -161,6 +172,7 @@ button { font-family: inherit; }
   line-height: 1.1;
 }
 .deck-right {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -172,18 +184,6 @@ button { font-family: inherit; }
     var(--bg);
   border: 1px solid var(--line);
   overflow: hidden;
-}
-.deck-progress-rail {
-  width: 100%;
-  height: 3px;
-  background: var(--line);
-  overflow: hidden;
-}
-.deck-progress-bar {
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  transform-origin: left center;
 }
 
 /* ---------- 3D Visual Motion Graphics Scenes ---------- */
